@@ -22,5 +22,17 @@ def modulo11checksum(isbn_number: str):
     checksum = total + check_digit
     return checksum % 11 == 0
 
+print("Введите номер:")
+s = input()
+while True:
+    if modulo11checksum(s):
+        print("Все верно")
+    elif s == "-1":
+        break
+    else:
+        print("Что-то не так")
+    print("Введите номер:")
+    s = input()
+
 
 
