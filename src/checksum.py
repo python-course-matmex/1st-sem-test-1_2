@@ -7,9 +7,9 @@ def modulo_11_checksum(isbn_number: str):
     check_digit = digits[-1]
 
     total = 0
-    for i in range(len(digits) - 1):
-        weight = 10
+    for i in range(10):
         digit = digits[i]
+        weight = 10 - i
         total += digit * weight
 
     checksum = total + check_digit
