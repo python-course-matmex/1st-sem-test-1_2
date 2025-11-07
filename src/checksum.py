@@ -20,4 +20,12 @@ def modulo_11_checksum(isbn_number: str):
     return total % 11 == 0
 
 
-print(modulo_11_checksum("123456789X"))
+if __name__ == "__main__":
+    while True:
+        isbn_string = input("Введите номер(-1 выход): ")
+        if isbn_string == "-1":
+            break
+        if modulo_11_checksum(isbn_string):
+            print("Корректен")
+        else:
+            print("Не корректен")
