@@ -7,6 +7,9 @@ def modulo11Checksum(ISBNNumber: str):
         elif char.upper() == 'X':
             digits.append(10)
 
+    if len(digits) != 10:
+        return False
+    
     checkDigit = digits[-1]
 
     total = 0
