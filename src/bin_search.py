@@ -1,6 +1,10 @@
-def binSearch(xs: list[int], x: int):
+def bin_search(xs: list[int], x: int):
+
+    if type(x) != int:
+        raise "x is not int"
+
     left, right = 0, len(xs) - 1
-    while left < right:
+    while left <= right:
         mid = (left + right) // 2
         if xs[mid] == x:
             return mid
@@ -9,3 +13,4 @@ def binSearch(xs: list[int], x: int):
         else:
             right = mid - 1
     return -1
+
