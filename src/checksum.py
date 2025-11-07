@@ -22,10 +22,10 @@ def modulo_11_checksum(isbn_number: str):
 
 if __name__ == "__main__":
     while True:
-        isbn_string = input("Введите номер(-1 выход): ")
+        isbn_string = input("Put number(-1 exit): ")
         if isbn_string == "-1":
             break
         if modulo_11_checksum(isbn_string):
-            print("Корректен")
+            print("Correct")
         else:
-            print("Не корректен")
+            print("Incorrect")
