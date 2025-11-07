@@ -1,14 +1,28 @@
 def modulo11Checksum(ISBNNumber: str):
-
     digits = [int(char) for char in ISBNNumber if char.isdigit()]
-
-    checkDigit = digits[-1]
-
+    if ISBNNumber[-1] == 'x' or ISBNNumber[-1] == 'X':
+        digits += [10]
     total = 0
-    for i in range(len(digits) - 1):
-        weight = 10
+    if len(digits) != 10:
+        print("incorrect input, should be 10 numbers")
+        return False
+    for i in range(10):
+        weight = 10 - i
         digit = digits[i]
         total += digit * weight
+    if total % 11 == 0:
+        print("correct")
+        return True
+    else:
+        print("incorrect")
+        return False
 
-    checksum = total + checkDigit
-    return checksum % 11 == 0
+isbnnum = input('input your number: ')
+while isbnnum != '-1':
+    modulo11Checksum(isbnnum)
+    isbnnum = input('input your number: ')
+
+
+
+
+
