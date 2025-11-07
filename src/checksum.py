@@ -20,3 +20,12 @@ def modulo11Checksum(ISBNNumber: str):
 
     checksum = total + checkDigit * (weight - 1)
     return checksum % 11 == 0
+
+ISBNNumber = input("Введите исбн номер: ")
+while ISBNNumber != "-1":
+    result = modulo11Checksum(ISBNNumber)
+    if result == 1:
+        print("correct")
+    else:
+        print("incorrect")
+    ISBNNumber = input("Введите исбн номер: ")
