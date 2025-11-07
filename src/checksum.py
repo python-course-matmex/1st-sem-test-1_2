@@ -1,5 +1,8 @@
 def modulo_11_checksum(isbn_number: str):
-    digits = [int(char) for char in isbn_number if char.isdigit()]
+    digits = isbn_number.replace("-", "").replace(" ", "")
+
+    if len(digits) != 10:
+        return False
 
     check_digit = digits[-1]
 
