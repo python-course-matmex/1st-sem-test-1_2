@@ -1,6 +1,11 @@
 def modulo11Checksum(ISBNNumber: str):
 
-    digits = [int(char) for char in ISBNNumber if char.isdigit()]
+    digits = []
+    for char in ISBNNumber:
+        if char.isdigit():
+            digits.append(int(char))
+        elif char.upper() == 'X':
+            digits.append(10)
 
     checkDigit = digits[-1]
 
