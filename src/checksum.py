@@ -1,7 +1,9 @@
-def modulo11Checksum(ISBNNumber: str):
+def modulo11checksum(ISBNNumber: str):
     digits = [int(char) for char in ISBNNumber if char.isdigit()]
 
-    assert (len(digits) == 9 and ISBNNumber[-1] == "X") or len(digits) == 10, "Invalid lenght"
+    assert (len(digits) == 9 and ISBNNumber[-1] == "X") or len(digits) == 10, (
+        "Invalid lenght"
+    )
 
     if ISBNNumber[-1] == "X":
         digits += 1
@@ -18,13 +20,14 @@ def modulo11Checksum(ISBNNumber: str):
     checksum = total + checkDigit
     return checksum % 11 == 0
 
+
 if __name__ == "__main__":
     while True:
         ISBN = input("Enter ISBN: ")
         if ISBN == "-1":
             break
         try:
-            result = modulo11Checksum(ISBN)
+            result = modulo11checksum(ISBN)
             if result:
                 print("Correct")
             else:
