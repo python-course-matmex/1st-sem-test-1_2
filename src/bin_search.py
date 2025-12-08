@@ -1,5 +1,4 @@
 def bin_search(xs: list[int], x: int):
-
     if type(x) != int:
         raise "x is not an int"
     left, right = 0, len(xs) - 1
