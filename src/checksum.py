@@ -1,14 +1,23 @@
-def modulo11Checksum(ISBNNumber: str):
+def modulo11checksum(isbnnumber: str):
+    chars = [
+        char.upper() for char in isbnnumber if char.isdigit() or char.upper() == "X"
+    ]
 
-    digits = [int(char) for char in ISBNNumber if char.isdigit()]
-
-    checkDigit = digits[-1]
+    if len(chars) != 10:
+        return False
 
     total = 0
-    for i in range(len(digits) - 1):
-        weight = 10
-        digit = digits[i]
-        total += digit * weight
+    weight = 10
+    for i in range(len(chars)):
+        if chars[i] == "X" and i == 9:
+            total += 10
+        elif chars[i] == "X" and i != 9:
+            return False
+        else:
+            total += int(chars[i]) * weight
 
-    checksum = total + checkDigit
-    return checksum % 11 == 0
+        weight -= 1
+
+    return total % 11 == 0
+
+
