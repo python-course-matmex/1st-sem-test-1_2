@@ -4,7 +4,7 @@ def modulo11checksum(isbnnumber: str):
     ]
 
     if len(chars) != 10:
-        return False
+        raise ValueError(f"Некорректная длина, нужно 10 символов вместо {len(chars)}")
 
     total = 0
     weight = 10
@@ -21,3 +21,21 @@ def modulo11checksum(isbnnumber: str):
     return total % 11 == 0
 
 
+if __name__ == "__main__":
+    while True:
+        try:
+            print("\nВведите ваш номер ISBN-10 для проверки корректности")
+            print("Если хотите выйти, введите -1:")
+            user_input = input()
+            if user_input == "-1":
+                break
+
+            if len(user_input) == 0:
+                print("Ошибка, введена пустая строка")
+                continue
+
+            result = modulo11checksum(user_input)
+            print("correct" if result else "incorrect")
+
+        except ValueError as ex:
+            print(f"Inccorect, ошибка: {ex}")
